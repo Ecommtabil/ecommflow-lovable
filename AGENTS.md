@@ -1,30 +1,7 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-
-## What Lovable manages
-
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+# EcommFlow architecture
+- Keep TanStack Start routing and strict TypeScript for new integration code; migrated source screens are transpiled JSX to preserve the inspected React UI without altering its original business formulas.
+- The migration layer expands original async screens into serializable React trees, preserving named client islands and dispatching only allowlisted actions through authenticated server functions.
+- Legacy SQL is server-only through a service-role-only RPC; never expose SQL text as client input. Validate the caller and derive office and role server-side before any query.
+- Preserve atomic legacy transactions by replaying a stable-ID statement prefix in rolled-back subtransactions and committing the full sequence once; never persist individual transaction steps.
+- Store operator profile information separately from protected roles; the legacy operadores view preserves existing UI queries without making roles user-editable.
+- Parse uploaded PDFs in the browser using the matching bundled PDF.js worker, then send extracted text to the verified server; never import PDF.js into Worker server code.

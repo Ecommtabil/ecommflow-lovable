@@ -1,0 +1,1 @@
+export function CobrancaPdf(){}; CobrancaPdf.island='CobrancaPdf';

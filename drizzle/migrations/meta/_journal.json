@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797598905857,
+      "tag": "0000_migrate_ecommflow_schema",
+      "breakpoints": true
+    }
+  ]
+}

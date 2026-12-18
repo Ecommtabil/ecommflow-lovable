@@ -1,0 +1,1 @@
+export function SimplesApp(){}; SimplesApp.island='SimplesApp';

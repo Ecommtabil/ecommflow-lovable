@@ -1,0 +1,32 @@
+import { jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
+import Link from '@/migration/link';
+import { exigirFinanceiro } from '@/migration/server/auth.server';
+import { q, q1 } from '@/migration/server/db.server';
+import { brl, fmtComp, fmtData } from '@/migration/shared/format';
+export const metadata = { title: 'EcommFlow · Financeiro' };
+export default async function Painel({ searchParams }) {
+    const s = await exigirFinanceiro();
+    const comps = await q('SELECT DISTINCT competencia AS comp FROM boletos WHERE escritorio_id = $1 ORDER BY 1', [s.esc]);
+    const atual = await q1("SELECT date_trunc('month', CURRENT_DATE)::date AS c");
+    // Padrão: competência mais recente até o mês atual
+    const passadas = comps.filter((c) => c.comp <= (atual?.c ?? ''));
+    const comp = searchParams.comp ?? (passadas.length ? passadas[passadas.length - 1].comp : comps[0]?.comp ?? '');
+    const P = [s.esc, comp === 'todas' ? null : comp || null];
+    const W = 'escritorio_id = $1 AND ($2::date IS NULL OR competencia = $2::date)';
+    const [k, vencidos, porVenc] = await Promise.all([
+        q1(`SELECT count(*) AS previstos, count(*) FILTER (WHERE gerado_em IS NOT NULL) AS gerados, count(*) FILTER (WHERE enviado_em IS NOT NULL) AS enviados,
+              COALESCE(sum(valor) FILTER (WHERE gerado_em IS NOT NULL), 0) AS v_gerado,
+              COALESCE(sum(COALESCE(valor_pago, valor)) FILTER (WHERE situacao = 'recebido'), 0) AS v_rec, count(*) FILTER (WHERE situacao = 'recebido') AS n_rec,
+              COALESCE(sum(valor) FILTER (WHERE situacao = 'a_receber'), 0) AS v_arec, count(*) FILTER (WHERE situacao = 'a_receber') AS n_arec,
+              COALESCE(sum(valor) FILTER (WHERE situacao = 'vencido'), 0) AS v_venc, count(*) FILTER (WHERE situacao = 'vencido') AS n_venc
+         FROM vw_boletos WHERE ${W}`, P),
+        q(`SELECT id, razao_social, valor, vencimento, CURRENT_DATE - vencimento AS dias FROM vw_boletos WHERE ${W} AND situacao = 'vencido' ORDER BY valor DESC LIMIT 8`, P),
+        q(`SELECT vencimento, count(*) AS n, sum(valor) AS total, COALESCE(sum(valor) FILTER (WHERE pago_em IS NOT NULL), 0) AS rec FROM vw_boletos WHERE ${W} GROUP BY 1 ORDER BY 1`, P),
+    ]);
+    const tot = k?.v_gerado || 1;
+    const pr = (v) => (100 * v) / tot;
+    const card = (ic, l, v, sub, c, href) => (_jsxs(Link, { href: href, className: "card kpi fk clk", children: [_jsxs("div", { className: "l", children: [ic, " ", l] }), _jsx("div", { className: "v", style: { color: c }, children: v }), _jsx("div", { className: "sub", children: sub })] }));
+    const sq = comp ? `&comp=${comp}` : '';
+    return (_jsxs(_Fragment, { children: [_jsxs("form", { className: "filtros", children: [_jsxs("select", { name: "comp", defaultValue: comp, children: [comps.map((c) => _jsxs("option", { value: c.comp, children: ["Vencimento ", fmtComp(c.comp)] }, c.comp)), _jsx("option", { value: "todas", children: "Todos os meses" })] }), _jsx("button", { className: "btn sm gh", children: "Ver" }), _jsx(Link, { className: "btn right", href: "/financeiro/conciliacao", children: "\uD83D\uDCCE Enviar boletos (PDF) e conciliar" })] }), _jsxs("div", { className: "kpis", style: { gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))' }, children: [card('🧾', 'Boletos gerados', k?.gerados ?? 0, `de ${k?.previstos ?? 0} previstos`, 'var(--tx)', `/financeiro/boletos?${sq}`), card('📤', 'Boletos enviados', k?.enviados ?? 0, `de ${k?.gerados ?? 0} gerados`, 'var(--pri)', '/financeiro/tarefas?titulo=ENVIAR+BOLETOS'), card('💵', 'Valor gerado', brl(k?.v_gerado), `${k?.gerados ?? 0} boletos`, 'var(--tx)', `/financeiro/boletos?${sq}`), card('✅', 'Valor recebido', brl(k?.v_rec), `${k?.n_rec ?? 0} boletos · ${Math.round(pr(k?.v_rec ?? 0))}%`, 'var(--ok)', `/financeiro/boletos?sit=recebido${sq}`), card('⏳', 'Valor a receber', brl(k?.v_arec), `${k?.n_arec ?? 0} boletos a vencer`, '#0369a1', `/financeiro/boletos?sit=a_receber${sq}`), card('🚨', 'Valor vencido', brl(k?.v_venc), `${k?.n_venc ?? 0} boletos em atraso`, 'var(--bad)', `/financeiro/boletos?sit=vencido${sq}`)] }), _jsxs("div", { className: "card", style: { marginBottom: 12 }, children: [_jsx("h3", { children: "Composi\u00E7\u00E3o do valor gerado" }), _jsxs("div", { style: { display: 'flex', height: 22, borderRadius: 6, overflow: 'hidden', background: '#eef2f7' }, children: [_jsx("span", { style: { width: `${pr(k?.v_rec ?? 0)}%`, background: 'var(--ok)' } }), _jsx("span", { style: { width: `${pr(k?.v_arec ?? 0)}%`, background: '#38bdf8' } }), _jsx("span", { style: { width: `${pr(k?.v_venc ?? 0)}%`, background: 'var(--bad)' } })] }), _jsxs("div", { className: "leg", children: [_jsxs("span", { children: [_jsx("i", { style: { background: 'var(--ok)' } }), "Recebido ", Math.round(pr(k?.v_rec ?? 0)), "%"] }), _jsxs("span", { children: [_jsx("i", { style: { background: '#38bdf8' } }), "A receber ", Math.round(pr(k?.v_arec ?? 0)), "%"] }), _jsxs("span", { children: [_jsx("i", { style: { background: 'var(--bad)' } }), "Vencido ", Math.round(pr(k?.v_venc ?? 0)), "%"] })] })] }), _jsxs("div", { className: "grid2", children: [_jsxs("div", { className: "card", children: [_jsx("h3", { children: "Maiores valores vencidos" }), _jsxs("table", { children: [_jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { children: "Empresa" }), _jsx("th", { children: "Valor" }), _jsx("th", { children: "Venceu" }), _jsx("th", { children: "Dias" })] }) }), _jsx("tbody", { children: vencidos.length ? vencidos.map((b) => _jsxs("tr", { children: [_jsx("td", { children: b.razao_social }), _jsx("td", { children: brl(b.valor) }), _jsx("td", { children: fmtData(b.vencimento) }), _jsx("td", { style: { color: 'var(--bad)' }, children: _jsx("b", { children: b.dias }) })] }, b.id))
+                                            : _jsx("tr", { children: _jsx("td", { colSpan: 4, className: "mut", children: "Nenhum boleto vencido \uD83C\uDF89" }) }) })] })] }), _jsxs("div", { className: "card", children: [_jsx("h3", { children: "Por vencimento" }), _jsxs("table", { children: [_jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { children: "Dia" }), _jsx("th", { children: "Boletos" }), _jsx("th", { children: "Valor" }), _jsx("th", { children: "Recebido" })] }) }), _jsx("tbody", { children: porVenc.map((v) => _jsxs("tr", { children: [_jsx("td", { children: fmtData(v.vencimento) }), _jsx("td", { children: v.n }), _jsx("td", { children: brl(v.total) }), _jsx("td", { children: brl(v.rec) })] }, v.vencimento)) })] })] })] })] }));
+}

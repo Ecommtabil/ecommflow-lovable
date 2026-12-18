@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "Next.js 14, React 18; 32 screens",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Port to Lovable web app"
+  },
+  {
+    "capability": "schema",
+    "source": "PostgreSQL tables and business triggers",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Create Cloud schema with tenant isolation"
+  },
+  {
+    "capability": "records",
+    "source": "No filtered exports; bundled SQL seed scripts",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request CSV/JSON exports after preview"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Username/password operators; no user export",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Email ownership verification and new password; user export needed"
+  },
+  {
+    "capability": "authorization",
+    "source": "Office scope; gestor/operator; finance access",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Enforce in Cloud policies"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Inline SVG artwork and icon; no stored PDFs",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Copy artwork and icon; request stored files if any"
+  },
+  {
+    "capability": "external providers",
+    "source": "PDF.js and ExcelJS local processing; no remote provider calls detected",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify import/export and PDF processing"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Health, spreadsheet exports, daily cron",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Port paths and secure daily caller"
+  },
+  {
+    "capability": "callbacks",
+    "source": "No non-auth callbacks detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "webhooks",
+    "source": "No webhooks detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "Daily generate tasks and mark overdue",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Schedule in Cloud"
+  },
+  {
+    "capability": "secrets",
+    "source": "Source SESSION_SECRET and CRON_SECRET",
+    "outcome": "replace",
+    "status": "pending",
+    "next_action": "Replace sessions with Cloud auth; cron caller secret"
+  },
+  {
+    "capability": "cutover",
+    "source": "Archive notes describe laboratory copy; production remains separate",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Confirm intended lab-only copy; do not touch production"
+  },
+  {
+    "capability": "verification",
+    "source": "No checks performed",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Check screens, permissions, calculations and writes"
+  }
+]

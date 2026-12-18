@@ -1,0 +1,1 @@
+export function FinTabs(){}; FinTabs.island='FinTabs';

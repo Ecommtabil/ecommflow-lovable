@@ -1,0 +1,15 @@
+import { NavLinks } from './screens/NavLinks';
+import { Importar } from './screens/cadastros/importar/Importar';
+import { Grafico } from './screens/ferramentas/simples-nacional/[id]/Graficos';
+import { Rosca } from './screens/ferramentas/simples-nacional/[id]/Graficos';
+import { SimplesApp } from './screens/ferramentas/simples-nacional/[id]/SimplesApp';
+import { TabelasEditor } from './screens/ferramentas/simples-nacional/[id]/TabelasEditor';
+import { FinTabs } from './screens/financeiro/FinTabs';
+import { CobrancaPdf } from './screens/financeiro/cobrancas/pdf/CobrancaPdf';
+import { CobrancaCampos } from './screens/financeiro/cobrancas/[id]/CobrancaCampos';
+import { Conciliacao } from './screens/financeiro/conciliacao/Conciliacao';
+import { TipoTarefa } from './screens/tarefas/nova/TipoTarefa';
+import { LoginForm } from './login/LoginForm';
+import { BotaoConfirmar } from './components/BotaoConfirmar';
+import { Flash } from './components/Flash';
+export const islands={NavLinks,Importar,Grafico,Rosca,SimplesApp,TabelasEditor,FinTabs,CobrancaPdf,CobrancaCampos,Conciliacao,TipoTarefa,LoginForm,BotaoConfirmar,Flash};

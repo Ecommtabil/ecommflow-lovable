@@ -1,0 +1,1 @@
+export function TabelasEditor(){}; TabelasEditor.island='TabelasEditor';

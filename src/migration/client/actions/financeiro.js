@@ -1,0 +1,10 @@
+import { callAction } from '@/migration/action-client';
+export const receberBoleto=(...args)=>callAction('financeiro.receberBoleto',args);
+export const salvarCobranca=(...args)=>callAction('financeiro.salvarCobranca',args);
+export const alternarCobranca=(...args)=>callAction('financeiro.alternarCobranca',args);
+export const lerPdfs=(...args)=>callAction('financeiro.lerPdfs',args);
+export const aplicarConciliacao=(...args)=>callAction('financeiro.aplicarConciliacao',args);
+export const excluirCobranca=(...args)=>callAction('financeiro.excluirCobranca',args);
+export const excluirBoleto=(...args)=>callAction('financeiro.excluirBoleto',args);
+export const lerBoletoModelo=(...args)=>callAction('financeiro.lerBoletoModelo',args);
+export const criarCobrancaDoPdf=(...args)=>callAction('financeiro.criarCobrancaDoPdf',args);

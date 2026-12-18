@@ -10,33 +10,384 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCadastrosRouteImport } from './routes/_authenticated.cadastros'
+import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated.conta'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
+import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated.equipe'
+import { Route as AuthenticatedFerramentasRouteImport } from './routes/_authenticated.ferramentas'
+import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated.financeiro'
+import { Route as AuthenticatedHistoricoRouteImport } from './routes/_authenticated.historico'
+import { Route as AuthenticatedMinhasRouteImport } from './routes/_authenticated.minhas'
+import { Route as AuthenticatedRotinasRouteImport } from './routes/_authenticated.rotinas'
+import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated.tarefas'
+import { Route as AuthenticatedCadastrosImportarRouteImport } from './routes/_authenticated.cadastros_.importar'
+import { Route as AuthenticatedEquipeIdRouteImport } from './routes/_authenticated.equipe_.$id'
+import { Route as AuthenticatedFerramentasSimplesNacionalRouteImport } from './routes/_authenticated.ferramentas_.simples-nacional'
+import { Route as AuthenticatedFinanceiroBoletosRouteImport } from './routes/_authenticated.financeiro_.boletos'
+import { Route as AuthenticatedFinanceiroCobrancasRouteImport } from './routes/_authenticated.financeiro_.cobrancas'
+import { Route as AuthenticatedFinanceiroConciliacaoRouteImport } from './routes/_authenticated.financeiro_.conciliacao'
+import { Route as AuthenticatedFinanceiroTarefasRouteImport } from './routes/_authenticated.financeiro_.tarefas'
+import { Route as AuthenticatedRotinasIdRouteImport } from './routes/_authenticated.rotinas_.$id'
+import { Route as AuthenticatedTarefasIdRouteImport } from './routes/_authenticated.tarefas_.$id'
+import { Route as AuthenticatedTarefasNovaRouteImport } from './routes/_authenticated.tarefas_.nova'
+import { Route as AuthenticatedCadastrosClientesIdRouteImport } from './routes/_authenticated.cadastros_.clientes_.$id'
+import { Route as AuthenticatedCadastrosUsuariosIdRouteImport } from './routes/_authenticated.cadastros_.usuarios_.$id'
+import { Route as AuthenticatedFerramentasSimplesNacionalIdRouteImport } from './routes/_authenticated.ferramentas_.simples-nacional_.$id'
+import { Route as AuthenticatedFinanceiroCobrancasIdRouteImport } from './routes/_authenticated.financeiro_.cobrancas_.$id'
+import { Route as AuthenticatedFinanceiroCobrancasPdfRouteImport } from './routes/_authenticated.financeiro_.cobrancas_.pdf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCadastrosRoute = AuthenticatedCadastrosRouteImport.update({
+  id: '/cadastros',
+  path: '/cadastros',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedEquipeRoute = AuthenticatedEquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedFerramentasRoute =
+  AuthenticatedFerramentasRouteImport.update({
+    id: '/ferramentas',
+    path: '/ferramentas',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroRoute = AuthenticatedFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedHistoricoRoute = AuthenticatedHistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMinhasRoute = AuthenticatedMinhasRouteImport.update({
+  id: '/minhas',
+  path: '/minhas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRotinasRoute = AuthenticatedRotinasRouteImport.update({
+  id: '/rotinas',
+  path: '/rotinas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedTarefasRoute = AuthenticatedTarefasRouteImport.update({
+  id: '/tarefas',
+  path: '/tarefas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCadastrosImportarRoute =
+  AuthenticatedCadastrosImportarRouteImport.update({
+    id: '/cadastros_/importar',
+    path: '/cadastros/importar',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedEquipeIdRoute = AuthenticatedEquipeIdRouteImport.update({
+  id: '/equipe_/$id',
+  path: '/equipe/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedFerramentasSimplesNacionalRoute =
+  AuthenticatedFerramentasSimplesNacionalRouteImport.update({
+    id: '/ferramentas_/simples-nacional',
+    path: '/ferramentas/simples-nacional',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroBoletosRoute =
+  AuthenticatedFinanceiroBoletosRouteImport.update({
+    id: '/financeiro_/boletos',
+    path: '/financeiro/boletos',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroCobrancasRoute =
+  AuthenticatedFinanceiroCobrancasRouteImport.update({
+    id: '/financeiro_/cobrancas',
+    path: '/financeiro/cobrancas',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroConciliacaoRoute =
+  AuthenticatedFinanceiroConciliacaoRouteImport.update({
+    id: '/financeiro_/conciliacao',
+    path: '/financeiro/conciliacao',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroTarefasRoute =
+  AuthenticatedFinanceiroTarefasRouteImport.update({
+    id: '/financeiro_/tarefas',
+    path: '/financeiro/tarefas',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedRotinasIdRoute = AuthenticatedRotinasIdRouteImport.update({
+  id: '/rotinas_/$id',
+  path: '/rotinas/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedTarefasIdRoute = AuthenticatedTarefasIdRouteImport.update({
+  id: '/tarefas_/$id',
+  path: '/tarefas/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedTarefasNovaRoute =
+  AuthenticatedTarefasNovaRouteImport.update({
+    id: '/tarefas_/nova',
+    path: '/tarefas/nova',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedCadastrosClientesIdRoute =
+  AuthenticatedCadastrosClientesIdRouteImport.update({
+    id: '/cadastros_/clientes_/$id',
+    path: '/cadastros/clientes/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedCadastrosUsuariosIdRoute =
+  AuthenticatedCadastrosUsuariosIdRouteImport.update({
+    id: '/cadastros_/usuarios_/$id',
+    path: '/cadastros/usuarios/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFerramentasSimplesNacionalIdRoute =
+  AuthenticatedFerramentasSimplesNacionalIdRouteImport.update({
+    id: '/ferramentas_/simples-nacional_/$id',
+    path: '/ferramentas/simples-nacional/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroCobrancasIdRoute =
+  AuthenticatedFinanceiroCobrancasIdRouteImport.update({
+    id: '/financeiro_/cobrancas_/$id',
+    path: '/financeiro/cobrancas/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFinanceiroCobrancasPdfRoute =
+  AuthenticatedFinanceiroCobrancasPdfRouteImport.update({
+    id: '/financeiro_/cobrancas_/pdf',
+    path: '/financeiro/cobrancas/pdf',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/cadastros': typeof AuthenticatedCadastrosRoute
+  '/conta': typeof AuthenticatedContaRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/equipe': typeof AuthenticatedEquipeRoute
+  '/ferramentas': typeof AuthenticatedFerramentasRoute
+  '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/historico': typeof AuthenticatedHistoricoRoute
+  '/minhas': typeof AuthenticatedMinhasRoute
+  '/rotinas': typeof AuthenticatedRotinasRoute
+  '/tarefas': typeof AuthenticatedTarefasRoute
+  '/cadastros/importar': typeof AuthenticatedCadastrosImportarRoute
+  '/equipe/$id': typeof AuthenticatedEquipeIdRoute
+  '/ferramentas/simples-nacional': typeof AuthenticatedFerramentasSimplesNacionalRoute
+  '/financeiro/boletos': typeof AuthenticatedFinanceiroBoletosRoute
+  '/financeiro/cobrancas': typeof AuthenticatedFinanceiroCobrancasRoute
+  '/financeiro/conciliacao': typeof AuthenticatedFinanceiroConciliacaoRoute
+  '/financeiro/tarefas': typeof AuthenticatedFinanceiroTarefasRoute
+  '/rotinas/$id': typeof AuthenticatedRotinasIdRoute
+  '/tarefas/$id': typeof AuthenticatedTarefasIdRoute
+  '/tarefas/nova': typeof AuthenticatedTarefasNovaRoute
+  '/cadastros/clientes/$id': typeof AuthenticatedCadastrosClientesIdRoute
+  '/cadastros/usuarios/$id': typeof AuthenticatedCadastrosUsuariosIdRoute
+  '/ferramentas/simples-nacional/$id': typeof AuthenticatedFerramentasSimplesNacionalIdRoute
+  '/financeiro/cobrancas/$id': typeof AuthenticatedFinanceiroCobrancasIdRoute
+  '/financeiro/cobrancas/pdf': typeof AuthenticatedFinanceiroCobrancasPdfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/cadastros': typeof AuthenticatedCadastrosRoute
+  '/conta': typeof AuthenticatedContaRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/equipe': typeof AuthenticatedEquipeRoute
+  '/ferramentas': typeof AuthenticatedFerramentasRoute
+  '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/historico': typeof AuthenticatedHistoricoRoute
+  '/minhas': typeof AuthenticatedMinhasRoute
+  '/rotinas': typeof AuthenticatedRotinasRoute
+  '/tarefas': typeof AuthenticatedTarefasRoute
+  '/cadastros/importar': typeof AuthenticatedCadastrosImportarRoute
+  '/equipe/$id': typeof AuthenticatedEquipeIdRoute
+  '/ferramentas/simples-nacional': typeof AuthenticatedFerramentasSimplesNacionalRoute
+  '/financeiro/boletos': typeof AuthenticatedFinanceiroBoletosRoute
+  '/financeiro/cobrancas': typeof AuthenticatedFinanceiroCobrancasRoute
+  '/financeiro/conciliacao': typeof AuthenticatedFinanceiroConciliacaoRoute
+  '/financeiro/tarefas': typeof AuthenticatedFinanceiroTarefasRoute
+  '/rotinas/$id': typeof AuthenticatedRotinasIdRoute
+  '/tarefas/$id': typeof AuthenticatedTarefasIdRoute
+  '/tarefas/nova': typeof AuthenticatedTarefasNovaRoute
+  '/cadastros/clientes/$id': typeof AuthenticatedCadastrosClientesIdRoute
+  '/cadastros/usuarios/$id': typeof AuthenticatedCadastrosUsuariosIdRoute
+  '/ferramentas/simples-nacional/$id': typeof AuthenticatedFerramentasSimplesNacionalIdRoute
+  '/financeiro/cobrancas/$id': typeof AuthenticatedFinanceiroCobrancasIdRoute
+  '/financeiro/cobrancas/pdf': typeof AuthenticatedFinanceiroCobrancasPdfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/cadastros': typeof AuthenticatedCadastrosRoute
+  '/_authenticated/conta': typeof AuthenticatedContaRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
+  '/_authenticated/ferramentas': typeof AuthenticatedFerramentasRoute
+  '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/_authenticated/historico': typeof AuthenticatedHistoricoRoute
+  '/_authenticated/minhas': typeof AuthenticatedMinhasRoute
+  '/_authenticated/rotinas': typeof AuthenticatedRotinasRoute
+  '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
+  '/_authenticated/cadastros_/importar': typeof AuthenticatedCadastrosImportarRoute
+  '/_authenticated/equipe_/$id': typeof AuthenticatedEquipeIdRoute
+  '/_authenticated/ferramentas_/simples-nacional': typeof AuthenticatedFerramentasSimplesNacionalRoute
+  '/_authenticated/financeiro_/boletos': typeof AuthenticatedFinanceiroBoletosRoute
+  '/_authenticated/financeiro_/cobrancas': typeof AuthenticatedFinanceiroCobrancasRoute
+  '/_authenticated/financeiro_/conciliacao': typeof AuthenticatedFinanceiroConciliacaoRoute
+  '/_authenticated/financeiro_/tarefas': typeof AuthenticatedFinanceiroTarefasRoute
+  '/_authenticated/rotinas_/$id': typeof AuthenticatedRotinasIdRoute
+  '/_authenticated/tarefas_/$id': typeof AuthenticatedTarefasIdRoute
+  '/_authenticated/tarefas_/nova': typeof AuthenticatedTarefasNovaRoute
+  '/_authenticated/cadastros_/clientes_/$id': typeof AuthenticatedCadastrosClientesIdRoute
+  '/_authenticated/cadastros_/usuarios_/$id': typeof AuthenticatedCadastrosUsuariosIdRoute
+  '/_authenticated/ferramentas_/simples-nacional_/$id': typeof AuthenticatedFerramentasSimplesNacionalIdRoute
+  '/_authenticated/financeiro_/cobrancas_/$id': typeof AuthenticatedFinanceiroCobrancasIdRoute
+  '/_authenticated/financeiro_/cobrancas_/pdf': typeof AuthenticatedFinanceiroCobrancasPdfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/reset-password'
+    | '/cadastros'
+    | '/conta'
+    | '/dashboard'
+    | '/equipe'
+    | '/ferramentas'
+    | '/financeiro'
+    | '/historico'
+    | '/minhas'
+    | '/rotinas'
+    | '/tarefas'
+    | '/cadastros/importar'
+    | '/equipe/$id'
+    | '/ferramentas/simples-nacional'
+    | '/financeiro/boletos'
+    | '/financeiro/cobrancas'
+    | '/financeiro/conciliacao'
+    | '/financeiro/tarefas'
+    | '/rotinas/$id'
+    | '/tarefas/$id'
+    | '/tarefas/nova'
+    | '/cadastros/clientes/$id'
+    | '/cadastros/usuarios/$id'
+    | '/ferramentas/simples-nacional/$id'
+    | '/financeiro/cobrancas/$id'
+    | '/financeiro/cobrancas/pdf'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/reset-password'
+    | '/cadastros'
+    | '/conta'
+    | '/dashboard'
+    | '/equipe'
+    | '/ferramentas'
+    | '/financeiro'
+    | '/historico'
+    | '/minhas'
+    | '/rotinas'
+    | '/tarefas'
+    | '/cadastros/importar'
+    | '/equipe/$id'
+    | '/ferramentas/simples-nacional'
+    | '/financeiro/boletos'
+    | '/financeiro/cobrancas'
+    | '/financeiro/conciliacao'
+    | '/financeiro/tarefas'
+    | '/rotinas/$id'
+    | '/tarefas/$id'
+    | '/tarefas/nova'
+    | '/cadastros/clientes/$id'
+    | '/cadastros/usuarios/$id'
+    | '/ferramentas/simples-nacional/$id'
+    | '/financeiro/cobrancas/$id'
+    | '/financeiro/cobrancas/pdf'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/reset-password'
+    | '/_authenticated/cadastros'
+    | '/_authenticated/conta'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/equipe'
+    | '/_authenticated/ferramentas'
+    | '/_authenticated/financeiro'
+    | '/_authenticated/historico'
+    | '/_authenticated/minhas'
+    | '/_authenticated/rotinas'
+    | '/_authenticated/tarefas'
+    | '/_authenticated/cadastros_/importar'
+    | '/_authenticated/equipe_/$id'
+    | '/_authenticated/ferramentas_/simples-nacional'
+    | '/_authenticated/financeiro_/boletos'
+    | '/_authenticated/financeiro_/cobrancas'
+    | '/_authenticated/financeiro_/conciliacao'
+    | '/_authenticated/financeiro_/tarefas'
+    | '/_authenticated/rotinas_/$id'
+    | '/_authenticated/tarefas_/$id'
+    | '/_authenticated/tarefas_/nova'
+    | '/_authenticated/cadastros_/clientes_/$id'
+    | '/_authenticated/cadastros_/usuarios_/$id'
+    | '/_authenticated/ferramentas_/simples-nacional_/$id'
+    | '/_authenticated/financeiro_/cobrancas_/$id'
+    | '/_authenticated/financeiro_/cobrancas_/pdf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +399,275 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/cadastros': {
+      id: '/_authenticated/cadastros'
+      path: '/cadastros'
+      fullPath: '/cadastros'
+      preLoaderRoute: typeof AuthenticatedCadastrosRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/conta': {
+      id: '/_authenticated/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof AuthenticatedContaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/equipe': {
+      id: '/_authenticated/equipe'
+      path: '/equipe'
+      fullPath: '/equipe'
+      preLoaderRoute: typeof AuthenticatedEquipeRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ferramentas': {
+      id: '/_authenticated/ferramentas'
+      path: '/ferramentas'
+      fullPath: '/ferramentas'
+      preLoaderRoute: typeof AuthenticatedFerramentasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro': {
+      id: '/_authenticated/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof AuthenticatedFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/historico': {
+      id: '/_authenticated/historico'
+      path: '/historico'
+      fullPath: '/historico'
+      preLoaderRoute: typeof AuthenticatedHistoricoRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/minhas': {
+      id: '/_authenticated/minhas'
+      path: '/minhas'
+      fullPath: '/minhas'
+      preLoaderRoute: typeof AuthenticatedMinhasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/rotinas': {
+      id: '/_authenticated/rotinas'
+      path: '/rotinas'
+      fullPath: '/rotinas'
+      preLoaderRoute: typeof AuthenticatedRotinasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/tarefas': {
+      id: '/_authenticated/tarefas'
+      path: '/tarefas'
+      fullPath: '/tarefas'
+      preLoaderRoute: typeof AuthenticatedTarefasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/cadastros_/importar': {
+      id: '/_authenticated/cadastros_/importar'
+      path: '/cadastros/importar'
+      fullPath: '/cadastros/importar'
+      preLoaderRoute: typeof AuthenticatedCadastrosImportarRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/equipe_/$id': {
+      id: '/_authenticated/equipe_/$id'
+      path: '/equipe/$id'
+      fullPath: '/equipe/$id'
+      preLoaderRoute: typeof AuthenticatedEquipeIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ferramentas_/simples-nacional': {
+      id: '/_authenticated/ferramentas_/simples-nacional'
+      path: '/ferramentas/simples-nacional'
+      fullPath: '/ferramentas/simples-nacional'
+      preLoaderRoute: typeof AuthenticatedFerramentasSimplesNacionalRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro_/boletos': {
+      id: '/_authenticated/financeiro_/boletos'
+      path: '/financeiro/boletos'
+      fullPath: '/financeiro/boletos'
+      preLoaderRoute: typeof AuthenticatedFinanceiroBoletosRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro_/cobrancas': {
+      id: '/_authenticated/financeiro_/cobrancas'
+      path: '/financeiro/cobrancas'
+      fullPath: '/financeiro/cobrancas'
+      preLoaderRoute: typeof AuthenticatedFinanceiroCobrancasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro_/conciliacao': {
+      id: '/_authenticated/financeiro_/conciliacao'
+      path: '/financeiro/conciliacao'
+      fullPath: '/financeiro/conciliacao'
+      preLoaderRoute: typeof AuthenticatedFinanceiroConciliacaoRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro_/tarefas': {
+      id: '/_authenticated/financeiro_/tarefas'
+      path: '/financeiro/tarefas'
+      fullPath: '/financeiro/tarefas'
+      preLoaderRoute: typeof AuthenticatedFinanceiroTarefasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/rotinas_/$id': {
+      id: '/_authenticated/rotinas_/$id'
+      path: '/rotinas/$id'
+      fullPath: '/rotinas/$id'
+      preLoaderRoute: typeof AuthenticatedRotinasIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/tarefas_/$id': {
+      id: '/_authenticated/tarefas_/$id'
+      path: '/tarefas/$id'
+      fullPath: '/tarefas/$id'
+      preLoaderRoute: typeof AuthenticatedTarefasIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/tarefas_/nova': {
+      id: '/_authenticated/tarefas_/nova'
+      path: '/tarefas/nova'
+      fullPath: '/tarefas/nova'
+      preLoaderRoute: typeof AuthenticatedTarefasNovaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/cadastros_/clientes_/$id': {
+      id: '/_authenticated/cadastros_/clientes_/$id'
+      path: '/cadastros/clientes/$id'
+      fullPath: '/cadastros/clientes/$id'
+      preLoaderRoute: typeof AuthenticatedCadastrosClientesIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/cadastros_/usuarios_/$id': {
+      id: '/_authenticated/cadastros_/usuarios_/$id'
+      path: '/cadastros/usuarios/$id'
+      fullPath: '/cadastros/usuarios/$id'
+      preLoaderRoute: typeof AuthenticatedCadastrosUsuariosIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ferramentas_/simples-nacional_/$id': {
+      id: '/_authenticated/ferramentas_/simples-nacional_/$id'
+      path: '/ferramentas/simples-nacional/$id'
+      fullPath: '/ferramentas/simples-nacional/$id'
+      preLoaderRoute: typeof AuthenticatedFerramentasSimplesNacionalIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro_/cobrancas_/$id': {
+      id: '/_authenticated/financeiro_/cobrancas_/$id'
+      path: '/financeiro/cobrancas/$id'
+      fullPath: '/financeiro/cobrancas/$id'
+      preLoaderRoute: typeof AuthenticatedFinanceiroCobrancasIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/financeiro_/cobrancas_/pdf': {
+      id: '/_authenticated/financeiro_/cobrancas_/pdf'
+      path: '/financeiro/cobrancas/pdf'
+      fullPath: '/financeiro/cobrancas/pdf'
+      preLoaderRoute: typeof AuthenticatedFinanceiroCobrancasPdfRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedCadastrosRoute: typeof AuthenticatedCadastrosRoute
+  AuthenticatedContaRoute: typeof AuthenticatedContaRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
+  AuthenticatedFerramentasRoute: typeof AuthenticatedFerramentasRoute
+  AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
+  AuthenticatedHistoricoRoute: typeof AuthenticatedHistoricoRoute
+  AuthenticatedMinhasRoute: typeof AuthenticatedMinhasRoute
+  AuthenticatedRotinasRoute: typeof AuthenticatedRotinasRoute
+  AuthenticatedTarefasRoute: typeof AuthenticatedTarefasRoute
+  AuthenticatedCadastrosImportarRoute: typeof AuthenticatedCadastrosImportarRoute
+  AuthenticatedEquipeIdRoute: typeof AuthenticatedEquipeIdRoute
+  AuthenticatedFerramentasSimplesNacionalRoute: typeof AuthenticatedFerramentasSimplesNacionalRoute
+  AuthenticatedFinanceiroBoletosRoute: typeof AuthenticatedFinanceiroBoletosRoute
+  AuthenticatedFinanceiroCobrancasRoute: typeof AuthenticatedFinanceiroCobrancasRoute
+  AuthenticatedFinanceiroConciliacaoRoute: typeof AuthenticatedFinanceiroConciliacaoRoute
+  AuthenticatedFinanceiroTarefasRoute: typeof AuthenticatedFinanceiroTarefasRoute
+  AuthenticatedRotinasIdRoute: typeof AuthenticatedRotinasIdRoute
+  AuthenticatedTarefasIdRoute: typeof AuthenticatedTarefasIdRoute
+  AuthenticatedTarefasNovaRoute: typeof AuthenticatedTarefasNovaRoute
+  AuthenticatedCadastrosClientesIdRoute: typeof AuthenticatedCadastrosClientesIdRoute
+  AuthenticatedCadastrosUsuariosIdRoute: typeof AuthenticatedCadastrosUsuariosIdRoute
+  AuthenticatedFerramentasSimplesNacionalIdRoute: typeof AuthenticatedFerramentasSimplesNacionalIdRoute
+  AuthenticatedFinanceiroCobrancasIdRoute: typeof AuthenticatedFinanceiroCobrancasIdRoute
+  AuthenticatedFinanceiroCobrancasPdfRoute: typeof AuthenticatedFinanceiroCobrancasPdfRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedCadastrosRoute: AuthenticatedCadastrosRoute,
+  AuthenticatedContaRoute: AuthenticatedContaRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
+  AuthenticatedFerramentasRoute: AuthenticatedFerramentasRoute,
+  AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
+  AuthenticatedHistoricoRoute: AuthenticatedHistoricoRoute,
+  AuthenticatedMinhasRoute: AuthenticatedMinhasRoute,
+  AuthenticatedRotinasRoute: AuthenticatedRotinasRoute,
+  AuthenticatedTarefasRoute: AuthenticatedTarefasRoute,
+  AuthenticatedCadastrosImportarRoute: AuthenticatedCadastrosImportarRoute,
+  AuthenticatedEquipeIdRoute: AuthenticatedEquipeIdRoute,
+  AuthenticatedFerramentasSimplesNacionalRoute:
+    AuthenticatedFerramentasSimplesNacionalRoute,
+  AuthenticatedFinanceiroBoletosRoute: AuthenticatedFinanceiroBoletosRoute,
+  AuthenticatedFinanceiroCobrancasRoute: AuthenticatedFinanceiroCobrancasRoute,
+  AuthenticatedFinanceiroConciliacaoRoute:
+    AuthenticatedFinanceiroConciliacaoRoute,
+  AuthenticatedFinanceiroTarefasRoute: AuthenticatedFinanceiroTarefasRoute,
+  AuthenticatedRotinasIdRoute: AuthenticatedRotinasIdRoute,
+  AuthenticatedTarefasIdRoute: AuthenticatedTarefasIdRoute,
+  AuthenticatedTarefasNovaRoute: AuthenticatedTarefasNovaRoute,
+  AuthenticatedCadastrosClientesIdRoute: AuthenticatedCadastrosClientesIdRoute,
+  AuthenticatedCadastrosUsuariosIdRoute: AuthenticatedCadastrosUsuariosIdRoute,
+  AuthenticatedFerramentasSimplesNacionalIdRoute:
+    AuthenticatedFerramentasSimplesNacionalIdRoute,
+  AuthenticatedFinanceiroCobrancasIdRoute:
+    AuthenticatedFinanceiroCobrancasIdRoute,
+  AuthenticatedFinanceiroCobrancasPdfRoute:
+    AuthenticatedFinanceiroCobrancasPdfRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

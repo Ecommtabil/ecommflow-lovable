@@ -1,0 +1,1 @@
+export function TipoTarefa(){}; TipoTarefa.island='TipoTarefa';

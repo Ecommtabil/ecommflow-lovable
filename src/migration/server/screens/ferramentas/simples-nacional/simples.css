@@ -1,0 +1,1269 @@
+sn;
+{
+    --navy;
+    #;
+    0;
+    f2944;
+    --navy2;
+    #;
+    1;
+    b3a5c;
+    --gold;
+    #c9a227;
+    --goldbg;
+    #faf5e4;
+    --inp;
+    #e9f0fa;
+    --inpbd;
+    #d5e1f1;
+    --mut;
+    #;
+    64748;
+    b;
+    --line;
+    #e6ebf2;
+    --okbg;
+    #e6f4ea;
+    --ok;
+    #;
+    2;
+    f7a46;
+    --badbg;
+    #fde8e8;
+    --bad;
+    #b42318;
+    color: #;
+    0;
+    f172a;
+}
+sn.sn - crumb;
+{
+    font - size;
+    13;
+    px;
+    color: var ;
+    (--mut);
+    text - decoration;
+    none;
+    display: inline - flex;
+    gap: 6;
+    px;
+    align - items;
+    center;
+}
+sn.sn - crumb;
+hover;
+{
+    color: var ;
+    (--navy);
+}
+sn.sn - top;
+{
+    display: flex;
+    justify - content;
+    space - between;
+    align - items;
+    flex - end;
+    gap: 12;
+    px;
+    flex - wrap;
+    wrap;
+    margin: 8;
+    px;
+    0;
+    18;
+    px;
+}
+sn;
+h2.sn - tit;
+{
+    margin: 0;
+    font - size;
+    24;
+    px;
+    font - weight;
+    700;
+    color: var ;
+    (--navy);
+}
+sn.sn - sub;
+{
+    color: #;
+    475569;
+    font - size;
+    14;
+    px;
+    margin - top;
+    4;
+    px;
+}
+sn.sn - sub;
+b;
+{
+    color: var ;
+    (--navy);
+}
+sn.sn - acoes;
+{
+    display: flex;
+    gap: 8;
+    px;
+    flex - wrap;
+    wrap;
+    align - items;
+    center;
+}
+sn.sn - btn;
+{
+    display: inline - flex;
+    align - items;
+    center;
+    gap: 8;
+    px;
+    border: 1;
+    px;
+    solid;
+    #dbe2ea;
+    background: #fff;
+    color: var ;
+    (--navy);
+    border - radius;
+    8;
+    px;
+    padding: 9;
+    px;
+    16;
+    px;
+    font - size;
+    14;
+    px;
+    font - weight;
+    500;
+    cursor: pointer;
+    box - shadow;
+    0;
+    1;
+    px;
+    2;
+    px;
+    #;
+    0;
+    f294410;
+}
+sn.sn - btn;
+hover;
+{
+    border - color;
+    var ;
+    (--navy);
+}
+sn.sn - btn.pri;
+{
+    background: var ;
+    (--navy);
+    color: #fff;
+    border - color;
+    var ;
+    (--navy);
+}
+sn.sn - btn;
+disabled;
+{
+    opacity: .55;
+    cursor: not - allowed;
+}
+sn.sn - btn.sm;
+{
+    padding: 5;
+    px;
+    10;
+    px;
+    font - size;
+    13;
+    px;
+}
+sn.sn - btn.cinza;
+{
+    background: #;
+    8;
+    a96a8;
+    border - color;
+    #;
+    8;
+    a96a8;
+    color: #fff;
+}
+sn.sn - card;
+{
+    background: #fff;
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--line);
+    border - radius;
+    14;
+    px;
+    padding: 20;
+    px;
+    box - shadow;
+    0;
+    1;
+    px;
+    3;
+    px;
+    #;
+    0;
+    f294412;
+    margin - bottom;
+    18;
+    px;
+}
+sn.sn - card;
+h3;
+{
+    margin: 0;
+    0;
+    10;
+    px;
+    font - size;
+    17;
+    px;
+    font - weight;
+    600;
+    color: var ;
+    (--navy);
+    display: flex;
+    align - items;
+    center;
+    gap: 10;
+    px;
+}
+sn.sn - num;
+{
+    width: 24;
+    px;
+    height: 24;
+    px;
+    border - radius;
+    50 % ;
+    background: var ;
+    (--gold);
+    color: var ;
+    (--navy);
+    font - size;
+    12;
+    px;
+    font - weight;
+    700;
+    display: inline - flex;
+    align - items;
+    center;
+    justify - content;
+    center;
+    flex - shrink;
+    0;
+}
+sn.sn - desc;
+{
+    color: var ;
+    (--mut);
+    font - size;
+    13;
+    px;
+}
+sn.sn - inp;
+{
+    background: var ;
+    (--inp);
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--inpbd);
+    border - radius;
+    7;
+    px;
+    padding: 8;
+    px;
+    10;
+    px;
+    font - size;
+    14;
+    px;
+    text - align;
+    right;
+    width: 100 % ;
+    color: #;
+    0;
+    f172a;
+    font - variant - numeric;
+    tabular - nums;
+}
+sn.sn - inp;
+focus;
+{
+    outline: 2;
+    px;
+    solid;
+    #;
+    9;
+    db8e0;
+    background: #fff;
+}
+sn.sn - inp;
+placeholder;
+{
+    color: #a3b1c4;
+}
+sn.sn - ant;
+{
+    display: grid;
+    grid - template - columns;
+    repeat(6, 1, fr);
+    gap: 12;
+    px;
+    12;
+    px;
+}
+{
+    sn.sn - ant;
+    {
+        grid - template - columns;
+        repeat(3, 1, fr);
+    }
+}
+sn.sn - ant;
+label;
+{
+    font - size;
+    12;
+    px;
+    color: #;
+    475569;
+    display: block;
+    margin - bottom;
+    4;
+    px;
+}
+sn.sn - ini;
+{
+    display: flex;
+    gap: 18;
+    px;
+    align - items;
+    center;
+    flex - wrap;
+    wrap;
+    background: #f6f8fb;
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--line);
+    border - radius;
+    8;
+    px;
+    padding: 9;
+    px;
+    12;
+    px;
+    margin - top;
+    16;
+    px;
+    font - size;
+    14;
+    px;
+}
+sn.sn - ini.sn - desc;
+{
+    font - size;
+    12;
+    px;
+}
+sn.sn - tabs;
+{
+    display: flex;
+    gap: 4;
+    px;
+    background: #fff;
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--line);
+    border - radius;
+    12;
+    px;
+    padding: 5;
+    px;
+    margin - bottom;
+    18;
+    px;
+    flex - wrap;
+    wrap;
+    box - shadow;
+    0;
+    1;
+    px;
+    2;
+    px;
+    #;
+    0;
+    f294410;
+}
+sn.sn - tabs;
+button;
+{
+    border: 0;
+    background: none;
+    padding: 9;
+    px;
+    16;
+    px;
+    border - radius;
+    8;
+    px;
+    font - size;
+    14;
+    px;
+    color: #;
+    475569;
+    cursor: pointer;
+    font - weight;
+    500;
+}
+sn.sn - tabs;
+button.on;
+{
+    background: var ;
+    (--navy);
+    color: #fff;
+    font - weight;
+    600;
+}
+sn.sn - tabs.min;
+{
+    border: 0;
+    box - shadow;
+    none;
+    padding: 0;
+    background: none;
+}
+sn.sn - tabs.min;
+button;
+{
+    background: #eef2f7;
+    padding: 7;
+    px;
+    12;
+    px;
+    font - size;
+    13;
+    px;
+}
+sn.sn - tabs.min;
+button.on;
+{
+    background: var ;
+    (--navy);
+}
+sn.sn - tbl;
+{
+    width: 100 % ;
+    border - collapse;
+    collapse;
+    font - size;
+    13.5;
+    px;
+    font - variant - numeric;
+    tabular - nums;
+}
+sn.sn - tbl;
+th;
+{
+    font - size;
+    11.5;
+    px;
+    color: #;
+    475569;
+    font - weight;
+    600;
+    text - transform;
+    uppercase;
+    letter - spacing;
+    .02e;
+    m;
+    padding: 9;
+    px;
+    10;
+    px;
+    text - align;
+    right;
+    border - bottom;
+    1;
+    px;
+    solid;
+    var ;
+    (--line);
+    background: #f6f8fb;
+}
+sn.sn - tbl;
+th: first - child, .sn.sn - tbl;
+td: first - child;
+{
+    text - align;
+    left;
+}
+sn.sn - tbl;
+th;
+u;
+{
+    text - decoration;
+    underline;
+    dotted;
+    #;
+    94;
+    a3b8;
+    text - underline - offset;
+    3;
+    px;
+    cursor: help;
+}
+sn.sn - tbl;
+td;
+{
+    padding: 7;
+    px;
+    10;
+    px;
+    border - bottom;
+    1;
+    px;
+    solid;
+    #eef1f5;
+    text - align;
+    right;
+    white - space;
+    nowrap;
+}
+sn.sn - tbl;
+td.mes;
+{
+    font - weight;
+    600;
+    color: var ;
+    (--navy);
+}
+sn.sn - tbl;
+td.pct;
+{
+    color: #;
+    7;
+    b8798;
+}
+sn.sn - tbl;
+tr.tot;
+td;
+{
+    background: var ;
+    (--navy);
+    color: #fff;
+    font - weight;
+    700;
+    border: 0;
+}
+sn.sn - tbl;
+tr.tot;
+td.gold;
+{
+    background: var ;
+    (--gold);
+    color: var ;
+    (--navy);
+}
+sn.sn - tbl;
+td.dasg;
+{
+    background: var ;
+    (--goldbg);
+    font - weight;
+    700;
+}
+sn.sn - tbl.sep;
+{
+    border - left;
+    1;
+    px;
+    solid;
+    var ;
+    (--line);
+}
+sn.sn - tbl;
+th.grp;
+{
+    text - align;
+    center;
+    border - bottom;
+    2;
+    px;
+    solid;
+    var ;
+    (--gold);
+    background: #f6f8fb;
+}
+sn.sn - tbl;
+td.sn - inp;
+{
+    min - width;
+    120;
+    px;
+}
+sn.sn - faixa;
+{
+    display: inline - block;
+    padding: 2;
+    px;
+    10;
+    px;
+    border - radius;
+    99;
+    px;
+    font - size;
+    12;
+    px;
+    font - weight;
+    600;
+    background: var ;
+    (--okbg);
+    color: var ;
+    (--ok);
+    border: 1;
+    px;
+    solid;
+    #cfe9d6;
+}
+sn.sn - faixa.amarelo;
+{
+    background: #fdf6dd;
+    color: #;
+    8;
+    a6d0b;
+    border - color;
+    #f3e3a3;
+}
+sn.sn - faixa.laranja;
+{
+    background: #fdebdc;
+    color: #b4540a;
+    border - color;
+    #f6ccab;
+}
+sn.sn - faixa.vermelho;
+{
+    background: var ;
+    (--badbg);
+    color: var ;
+    (--bad);
+    border - color;
+    #f5c2c2;
+}
+sn.sn - faixa.neutro;
+{
+    background: #eef2f7;
+    color: #;
+    64748;
+    b;
+    border - color;
+    #e2e8f0;
+}
+sn.sn - rbt;
+{
+    display: inline - flex;
+    gap: 6;
+    px;
+    align - items;
+    center;
+}
+sn.sn - rbt.man;
+{
+    color: #;
+    9;
+    a7a12;
+    font - weight;
+    600;
+}
+sn.sn - ico;
+{
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: #;
+    475569;
+    padding: 2;
+    px;
+    font - size;
+    13;
+    px;
+}
+sn.sn - ico;
+hover;
+{
+    color: var ;
+    (--navy);
+}
+sn.sn - kpis;
+{
+    display: grid;
+    grid - template - columns;
+    repeat(4, 1, fr);
+    gap: 16;
+    px;
+    margin - bottom;
+    18;
+    px;
+}
+{
+    sn.sn - kpis;
+    {
+        grid - template - columns;
+        repeat(2, 1, fr);
+    }
+}
+sn.sn - kpi;
+{
+    background: #fff;
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--line);
+    border - left;
+    4;
+    px;
+    solid;
+    var ;
+    (--gold);
+    border - radius;
+    12;
+    px;
+    padding: 16;
+    px;
+    18;
+    px;
+    box - shadow;
+    0;
+    1;
+    px;
+    3;
+    px;
+    #;
+    0;
+    f294412;
+}
+sn.sn - kpi.l;
+{
+    font - size;
+    13;
+    px;
+    color: #;
+    475569;
+}
+sn.sn - kpi.v;
+{
+    font - size;
+    26;
+    px;
+    font - weight;
+    700;
+    color: var ;
+    (--navy);
+    margin: 4;
+    px;
+    0;
+}
+sn.sn - kpi.s;
+{
+    font - size;
+    12;
+    px;
+    color: var ;
+    (--mut);
+}
+sn.sn - g2;
+{
+    display: grid;
+    grid - template - columns;
+    1;
+    fr;
+    1;
+    fr;
+    gap: 18;
+    px;
+}
+sn.sn - g2 > .sn - card;
+{
+    margin - bottom;
+    18;
+    px;
+}
+sn.sn - g2.r;
+{
+    grid - template - columns;
+    2;
+    fr;
+    3;
+    fr;
+}
+{
+    sn.sn - g2, .sn.sn - g2.r;
+    {
+        grid - template - columns;
+        1;
+        fr;
+    }
+}
+sn.sn - leg;
+{
+    display: flex;
+    gap: 16;
+    px;
+    justify - content;
+    center;
+    font - size;
+    12;
+    px;
+    color: #;
+    475569;
+    margin - top;
+    6;
+    px;
+    flex - wrap;
+    wrap;
+}
+sn.sn - leg;
+i;
+{
+    display: inline - block;
+    width: 12;
+    px;
+    height: 12;
+    px;
+    border - radius;
+    3;
+    px;
+    margin - right;
+    6;
+    px;
+    vertical - align;
+    -2;
+    px;
+}
+sn.sn - alerta;
+{
+    border: 1;
+    px;
+    solid;
+    #f5c2c2;
+    background: #fef3f2;
+    color: var ;
+    (--bad);
+    border - radius;
+    10;
+    px;
+    padding: 10;
+    px;
+    14;
+    px;
+    margin - bottom;
+    14;
+    px;
+    font - size;
+    14;
+    px;
+}
+sn.sn - info;
+{
+    background: #f6f8fb;
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--line);
+    border - radius;
+    8;
+    px;
+    padding: 9;
+    px;
+    12;
+    px;
+    font - size;
+    13;
+    px;
+    color: #;
+    475569;
+    margin - top;
+    12;
+    px;
+}
+sn.sn - proj;
+{
+    display: grid;
+    grid - template - columns;
+    1;
+    fr;
+    auto;
+    1;
+    fr;
+    auto;
+    1;
+    fr;
+    gap: 10;
+    px;
+    align - items;
+    stretch;
+}
+{
+    sn.sn - proj;
+    {
+        grid - template - columns;
+        1;
+        fr;
+    }
+    sn.sn - proj.arrow;
+    {
+        display: none;
+    }
+}
+sn.sn - proj.arrow;
+{
+    align - self;
+    center;
+    color: #;
+    64748;
+    b;
+    font - size;
+    18;
+    px;
+}
+sn.sn - proj.arrow.g;
+{
+    color: var ;
+    (--gold);
+}
+sn.sn - pc;
+{
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--line);
+    border - radius;
+    14;
+    px;
+    padding: 16;
+    px;
+    18;
+    px;
+    background: #fff;
+}
+sn.sn - pc.k;
+{
+    font - size;
+    11.5;
+    px;
+    font - weight;
+    600;
+    color: #;
+    475569;
+    text - transform;
+    uppercase;
+    letter - spacing;
+    .03e;
+    m;
+}
+sn.sn - pc.m;
+{
+    font - weight;
+    600;
+    color: var ;
+    (--navy);
+    font - size;
+    15;
+    px;
+}
+sn.sn - pc.al;
+{
+    font - size;
+    12;
+    px;
+    color: var ;
+    (--mut);
+    margin - top;
+    14;
+    px;
+}
+sn.sn - pc.big;
+{
+    font - size;
+    32;
+    px;
+    font - weight;
+    700;
+    color: var ;
+    (--navy);
+    line - height;
+    1.1;
+}
+sn.sn - pc.li;
+{
+    display: flex;
+    justify - content;
+    space - between;
+    font - size;
+    13;
+    px;
+    margin - top;
+    6;
+    px;
+    color: #;
+    334155;
+}
+sn.sn - pc.li;
+b;
+{
+    color: var ;
+    (--navy);
+}
+sn.sn - pc.dark;
+{
+    background: var ;
+    (--navy);
+    border - color;
+    var ;
+    (--gold);
+    color: #fff;
+}
+sn.sn - pc.dark.k;
+{
+    color: var ;
+    (--gold);
+}
+sn.sn - pc.dark.m, .sn.sn - pc.dark.big, .sn.sn - pc.dark.li, .sn.sn - pc.dark.li;
+b;
+{
+    color: #fff;
+}
+sn.sn - pc.dark.al;
+{
+    color: #cbd5e1;
+}
+sn.sn - ;
+var { display: inline };
+-flex;
+gap: 4;
+px;
+align - items;
+center;
+padding: 3;
+px;
+9;
+px;
+border - radius;
+99;
+px;
+font - size;
+12;
+px;
+font - weight;
+600;
+margin: 10;
+px;
+6;
+px;
+0;
+0;
+sn.sn - ;
+var up, { background: , var:  };
+(--badbg);
+color: var ;
+(--bad);
+sn.sn - ;
+var dn, { background: , var:  };
+(--okbg);
+color: var ;
+(--ok);
+sn.sn - ;
+var eq, { background: #eef2f7 };
+color: #;
+475569;
+sn.sn - ponte;
+td;
+{
+    padding: 9;
+    px;
+    0;
+    border - bottom;
+    1;
+    px;
+    solid;
+    #eef1f5;
+    font - size;
+    14;
+    px;
+    color: #;
+    334155;
+}
+sn.sn - ponte;
+td: last - child;
+{
+    text - align;
+    right;
+    color: var ;
+    (--navy);
+    font - variant - numeric;
+    tabular - nums;
+}
+sn.sn - ponte;
+tr.t;
+td;
+{
+    font - weight;
+    700;
+    border - top;
+    1;
+    px;
+    solid;
+    #cbd5e1;
+    border - bottom;
+    0;
+}
+sn;
+select.sn - sel;
+{
+    background: #fff;
+    border: 1;
+    px;
+    solid;
+    #dbe2ea;
+    border - radius;
+    8;
+    px;
+    padding: 8;
+    px;
+    10;
+    px;
+    font - size;
+    14;
+    px;
+    color: var ;
+    (--navy);
+}
+sn.sn - lbl;
+{
+    font - size;
+    13;
+    px;
+    color: #;
+    334155;
+    display: block;
+    margin - bottom;
+    4;
+    px;
+}
+sn.sn - chk;
+{
+    display: inline - flex;
+    gap: 8;
+    px;
+    align - items;
+    center;
+    font - size;
+    14;
+    px;
+    cursor: pointer;
+}
+sn.sn - chk;
+input;
+{
+    width: 16;
+    px;
+    height: 16;
+    px;
+}
+sn.sn - rel;
+{
+    display: flex;
+    justify - content;
+    space - between;
+    align - items;
+    center;
+    gap: 12;
+    px;
+    padding: 14;
+    px;
+    20;
+    px;
+}
+sn.sn - rel;
+b;
+{
+    color: var ;
+    (--navy);
+}
+sn.sn - tinp;
+{
+    background: var ;
+    (--inp);
+    border: 1;
+    px;
+    solid;
+    var ;
+    (--inpbd);
+    border - radius;
+    6;
+    px;
+    padding: 6;
+    px;
+    8;
+    px;
+    width: 80;
+    px;
+    text - align;
+    right;
+    font - size;
+    13;
+    px;
+}
+sn.sn - tinp;
+focus;
+{
+    outline: 2;
+    px;
+    solid;
+    #;
+    9;
+    db8e0;
+    background: #fff;
+}
+sn.sn - salvo;
+{
+    font - size;
+    12;
+    px;
+    color: var ;
+    (--mut);
+}
+sn.sn - cad;
+{
+    display: grid;
+    grid - template - columns;
+    200;
+    px;
+    1;
+    fr;
+    gap: 16;
+    px;
+    align - items;
+    end;
+}

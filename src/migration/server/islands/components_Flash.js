@@ -1,0 +1,1 @@
+export function Flash(){}; Flash.island='Flash';

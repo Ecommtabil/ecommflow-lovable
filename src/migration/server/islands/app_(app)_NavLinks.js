@@ -1,0 +1,1 @@
+export function NavLinks(){}; NavLinks.island='NavLinks';

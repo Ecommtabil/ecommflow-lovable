@@ -1,0 +1,1 @@
+export function BotaoConfirmar(){}; BotaoConfirmar.island='BotaoConfirmar';

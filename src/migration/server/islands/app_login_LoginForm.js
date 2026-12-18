@@ -1,0 +1,1 @@
+export function LoginForm(){}; LoginForm.island='LoginForm';
