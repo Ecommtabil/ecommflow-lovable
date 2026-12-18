@@ -1,59 +1,59 @@
 [
   {
     "capability": "code",
-    "source": "Next.js 14, React 18; 32 screens",
+    "source": "Next.js 14, React 18; 25 application screens, login and four API endpoints",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Port to Lovable web app"
+    "status": "verified",
+    "next_action": "25 original application screens, sign-in, recovery and API paths restored in TanStack Start; all main sections opened in browser."
   },
   {
     "capability": "schema",
     "source": "PostgreSQL tables and business triggers",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Create Cloud schema with tenant isolation"
+    "status": "verified",
+    "next_action": "Complete schema and business triggers applied; client/task/bill/calculator writes exercised and persisted."
   },
   {
     "capability": "records",
     "source": "No filtered exports; bundled SQL seed scripts",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Request CSV/JSON exports after preview"
+    "next_action": "No CSV/JSON record export included. Await scope answer; request sanitized per-table CSV/JSON exports only if existing data should be copied."
   },
   {
     "capability": "auth identities",
     "source": "Username/password operators; no user export",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Email ownership verification and new password; user export needed"
+    "next_action": "Cloud email sign-in, first-access email link, password setup, protected operator mapping and role checks implemented. Temporary verified test account exercised; existing identity import and real email/new-password flow await exports and user verification."
   },
   {
     "capability": "authorization",
     "source": "Office scope; gestor/operator; finance access",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Enforce in Cloud policies"
+    "status": "verified",
+    "next_action": "Manager/operator and finance gates exercised; raw business tables have no authenticated read policies, preventing bypass; cross-office references validated by triggers."
   },
   {
     "capability": "uploaded file bytes",
     "source": "Inline SVG artwork and icon; no stored PDFs",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Copy artwork and icon; request stored files if any"
+    "status": "verified",
+    "next_action": "Original inline artwork and favicon preserved. PDF bytes are processed locally as in source; source stores filenames, not file contents. Existing stored-file exports are not included."
   },
   {
     "capability": "external providers",
     "source": "PDF.js and ExcelJS local processing; no remote provider calls detected",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify import/export and PDF processing"
+    "status": "verified",
+    "next_action": "ExcelJS imports and downloads and matching PDF.js worker exercised in browser; no remote provider API detected."
   },
   {
     "capability": "public endpoints",
     "source": "Health, spreadsheet exports, daily cron",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Port paths and secure daily caller"
+    "status": "partially_verified",
+    "next_action": "Original health and spreadsheet paths checked; private exports reject anonymous callers. Original daily path retains CRON_SECRET support; managed public counterpart rejects unsigned calls. External existing cron caller needs secure secret and URL update if used."
   },
   {
     "capability": "callbacks",
@@ -73,28 +73,28 @@
     "capability": "schedules",
     "source": "Daily generate tasks and mark overdue",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Schedule in Cloud"
+    "status": "verified",
+    "next_action": "Daily job active at 09:00 UTC; generation and overdue functions executed, returning zero duplicates; first automatic scheduled run not observed."
   },
   {
     "capability": "secrets",
     "source": "Source SESSION_SECRET and CRON_SECRET",
     "outcome": "replace",
     "status": "pending",
-    "next_action": "Replace sessions with Cloud auth; cron caller secret"
+    "next_action": "SESSION_SECRET and bootstrap credentials replaced by Cloud authentication. CRON_SECRET only needed if retaining an existing external caller; secure setup awaits confirmation of that caller."
   },
   {
     "capability": "cutover",
     "source": "Archive notes describe laboratory copy; production remains separate",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Confirm intended lab-only copy; do not touch production"
+    "next_action": "Production was not touched. Await laboratory-only versus existing-record migration answer; publication is not performed."
   },
   {
     "capability": "verification",
     "source": "No checks performed",
     "outcome": "verify",
-    "status": "pending",
-    "next_action": "Check screens, permissions, calculations and writes"
+    "status": "partially_verified",
+    "next_action": "13 regression tests pass. Main sections, CRUD, checklists, role gates, XLSX import/export, PDF billing/reconciliation, payments, calculator autosave, public endpoints and sign-out exercised as a temporary test user. Real first-login email verification/password setup and imported-user ownership require user interaction/exports. Final desktop/mobile screenshots inspected, no client errors in final browser session; temporary verification records removed. The first fixture changed prior-year revenue and its saved value persisted (not current-year revenue)."
   }
 ]

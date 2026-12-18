@@ -31,7 +31,7 @@ export default async function Dashboard({ searchParams }) {
          FROM operadores o
          LEFT JOIN (SELECT t.* ${base}) t ON t.operador_id = o.id
         WHERE o.escritorio_id = $1 AND o.ativo AND ($2::int IS NULL OR o.id = $2)
-        GROUP BY o.id ORDER BY o.perfil DESC, o.nome`, P),
+        GROUP BY o.id, o.nome, o.perfil ORDER BY o.perfil DESC, o.nome`, P),
         q(`SELECT d.nome, count(*) FILTER (WHERE date_trunc('month', t.prazo) = date_trunc('month', CURRENT_DATE)) AS mes,
               count(*) FILTER (WHERE t.status = 'concluida' AND date_trunc('month', t.prazo) = date_trunc('month', CURRENT_DATE)) AS concl,
               count(*) FILTER (WHERE t.status IN ('pendente','em_andamento','atrasada')) AS aberto,

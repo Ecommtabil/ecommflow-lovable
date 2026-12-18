@@ -31,7 +31,7 @@ async function encode(value){
   if(typeof type==='function'&&!type.island)return encode(await type(props));
   if(typeof type==='object'&&type?._payload)throw new Error('Unsupported lazy screen');
   const out={};for(const [k,v]of Object.entries(props)){if(k==='action'&&typeof v==='function')out[k]={$action:actionName(v)};else if(typeof v==='function')continue;else if(v!==undefined)out[k]=await encodeProp(v);}
-  return {$node:true,type:typeof type==='string'?type:type.island,props:out,key:key??null,island:typeof type!=='string'};
+  const internalAnchor=type==='a'&&props.href?.startsWith('/');return {$node:true,type:internalAnchor?'SourceLink':typeof type==='string'?type:type.island,props:out,key:key??null,island:internalAnchor||typeof type!=='string'};
  }
  return encodeProp(value);
 }

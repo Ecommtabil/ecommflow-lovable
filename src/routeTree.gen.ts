@@ -23,6 +23,7 @@ import { Route as AuthenticatedHistoricoRouteImport } from './routes/_authentica
 import { Route as AuthenticatedMinhasRouteImport } from './routes/_authenticated.minhas'
 import { Route as AuthenticatedRotinasRouteImport } from './routes/_authenticated.rotinas'
 import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated.tarefas'
+import { Route as ApiSaudeRouteImport } from './routes/api.saude'
 import { Route as AuthenticatedCadastrosImportarRouteImport } from './routes/_authenticated.cadastros_.importar'
 import { Route as AuthenticatedEquipeIdRouteImport } from './routes/_authenticated.equipe_.$id'
 import { Route as AuthenticatedFerramentasSimplesNacionalRouteImport } from './routes/_authenticated.ferramentas_.simples-nacional'
@@ -33,11 +34,16 @@ import { Route as AuthenticatedFinanceiroTarefasRouteImport } from './routes/_au
 import { Route as AuthenticatedRotinasIdRouteImport } from './routes/_authenticated.rotinas_.$id'
 import { Route as AuthenticatedTarefasIdRouteImport } from './routes/_authenticated.tarefas_.$id'
 import { Route as AuthenticatedTarefasNovaRouteImport } from './routes/_authenticated.tarefas_.nova'
+import { Route as ApiClientesExportarRouteImport } from './routes/api.clientes.exportar'
+import { Route as ApiClientesModeloRouteImport } from './routes/api.clientes.modelo'
+import { Route as ApiCronDiarioRouteImport } from './routes/api.cron.diario'
+import { Route as ApiPublicSaudeRouteImport } from './routes/api.public.saude'
 import { Route as AuthenticatedCadastrosClientesIdRouteImport } from './routes/_authenticated.cadastros_.clientes_.$id'
 import { Route as AuthenticatedCadastrosUsuariosIdRouteImport } from './routes/_authenticated.cadastros_.usuarios_.$id'
 import { Route as AuthenticatedFerramentasSimplesNacionalIdRouteImport } from './routes/_authenticated.ferramentas_.simples-nacional_.$id'
 import { Route as AuthenticatedFinanceiroCobrancasIdRouteImport } from './routes/_authenticated.financeiro_.cobrancas_.$id'
 import { Route as AuthenticatedFinanceiroCobrancasPdfRouteImport } from './routes/_authenticated.financeiro_.cobrancas_.pdf'
+import { Route as ApiPublicCronDiarioRouteImport } from './routes/api.public.cron.diario'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -109,6 +115,11 @@ const AuthenticatedTarefasRoute = AuthenticatedTarefasRouteImport.update({
   path: '/tarefas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const ApiSaudeRoute = ApiSaudeRouteImport.update({
+  id: '/api/saude',
+  path: '/api/saude',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCadastrosImportarRoute =
   AuthenticatedCadastrosImportarRouteImport.update({
     id: '/cadastros_/importar',
@@ -166,6 +177,26 @@ const AuthenticatedTarefasNovaRoute =
     path: '/tarefas/nova',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const ApiClientesExportarRoute = ApiClientesExportarRouteImport.update({
+  id: '/api/clientes/exportar',
+  path: '/api/clientes/exportar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientesModeloRoute = ApiClientesModeloRouteImport.update({
+  id: '/api/clientes/modelo',
+  path: '/api/clientes/modelo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronDiarioRoute = ApiCronDiarioRouteImport.update({
+  id: '/api/cron/diario',
+  path: '/api/cron/diario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSaudeRoute = ApiPublicSaudeRouteImport.update({
+  id: '/api/public/saude',
+  path: '/api/public/saude',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCadastrosClientesIdRoute =
   AuthenticatedCadastrosClientesIdRouteImport.update({
     id: '/cadastros_/clientes_/$id',
@@ -196,6 +227,11 @@ const AuthenticatedFinanceiroCobrancasPdfRoute =
     path: '/financeiro/cobrancas/pdf',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const ApiPublicCronDiarioRoute = ApiPublicCronDiarioRouteImport.update({
+  id: '/api/public/cron/diario',
+  path: '/api/public/cron/diario',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -211,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/minhas': typeof AuthenticatedMinhasRoute
   '/rotinas': typeof AuthenticatedRotinasRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
+  '/api/saude': typeof ApiSaudeRoute
   '/cadastros/importar': typeof AuthenticatedCadastrosImportarRoute
   '/equipe/$id': typeof AuthenticatedEquipeIdRoute
   '/ferramentas/simples-nacional': typeof AuthenticatedFerramentasSimplesNacionalRoute
@@ -221,11 +258,16 @@ export interface FileRoutesByFullPath {
   '/rotinas/$id': typeof AuthenticatedRotinasIdRoute
   '/tarefas/$id': typeof AuthenticatedTarefasIdRoute
   '/tarefas/nova': typeof AuthenticatedTarefasNovaRoute
+  '/api/clientes/exportar': typeof ApiClientesExportarRoute
+  '/api/clientes/modelo': typeof ApiClientesModeloRoute
+  '/api/cron/diario': typeof ApiCronDiarioRoute
+  '/api/public/saude': typeof ApiPublicSaudeRoute
   '/cadastros/clientes/$id': typeof AuthenticatedCadastrosClientesIdRoute
   '/cadastros/usuarios/$id': typeof AuthenticatedCadastrosUsuariosIdRoute
   '/ferramentas/simples-nacional/$id': typeof AuthenticatedFerramentasSimplesNacionalIdRoute
   '/financeiro/cobrancas/$id': typeof AuthenticatedFinanceiroCobrancasIdRoute
   '/financeiro/cobrancas/pdf': typeof AuthenticatedFinanceiroCobrancasPdfRoute
+  '/api/public/cron/diario': typeof ApiPublicCronDiarioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -241,6 +283,7 @@ export interface FileRoutesByTo {
   '/minhas': typeof AuthenticatedMinhasRoute
   '/rotinas': typeof AuthenticatedRotinasRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
+  '/api/saude': typeof ApiSaudeRoute
   '/cadastros/importar': typeof AuthenticatedCadastrosImportarRoute
   '/equipe/$id': typeof AuthenticatedEquipeIdRoute
   '/ferramentas/simples-nacional': typeof AuthenticatedFerramentasSimplesNacionalRoute
@@ -251,11 +294,16 @@ export interface FileRoutesByTo {
   '/rotinas/$id': typeof AuthenticatedRotinasIdRoute
   '/tarefas/$id': typeof AuthenticatedTarefasIdRoute
   '/tarefas/nova': typeof AuthenticatedTarefasNovaRoute
+  '/api/clientes/exportar': typeof ApiClientesExportarRoute
+  '/api/clientes/modelo': typeof ApiClientesModeloRoute
+  '/api/cron/diario': typeof ApiCronDiarioRoute
+  '/api/public/saude': typeof ApiPublicSaudeRoute
   '/cadastros/clientes/$id': typeof AuthenticatedCadastrosClientesIdRoute
   '/cadastros/usuarios/$id': typeof AuthenticatedCadastrosUsuariosIdRoute
   '/ferramentas/simples-nacional/$id': typeof AuthenticatedFerramentasSimplesNacionalIdRoute
   '/financeiro/cobrancas/$id': typeof AuthenticatedFinanceiroCobrancasIdRoute
   '/financeiro/cobrancas/pdf': typeof AuthenticatedFinanceiroCobrancasPdfRoute
+  '/api/public/cron/diario': typeof ApiPublicCronDiarioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -273,6 +321,7 @@ export interface FileRoutesById {
   '/_authenticated/minhas': typeof AuthenticatedMinhasRoute
   '/_authenticated/rotinas': typeof AuthenticatedRotinasRoute
   '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
+  '/api/saude': typeof ApiSaudeRoute
   '/_authenticated/cadastros_/importar': typeof AuthenticatedCadastrosImportarRoute
   '/_authenticated/equipe_/$id': typeof AuthenticatedEquipeIdRoute
   '/_authenticated/ferramentas_/simples-nacional': typeof AuthenticatedFerramentasSimplesNacionalRoute
@@ -283,11 +332,16 @@ export interface FileRoutesById {
   '/_authenticated/rotinas_/$id': typeof AuthenticatedRotinasIdRoute
   '/_authenticated/tarefas_/$id': typeof AuthenticatedTarefasIdRoute
   '/_authenticated/tarefas_/nova': typeof AuthenticatedTarefasNovaRoute
+  '/api/clientes/exportar': typeof ApiClientesExportarRoute
+  '/api/clientes/modelo': typeof ApiClientesModeloRoute
+  '/api/cron/diario': typeof ApiCronDiarioRoute
+  '/api/public/saude': typeof ApiPublicSaudeRoute
   '/_authenticated/cadastros_/clientes_/$id': typeof AuthenticatedCadastrosClientesIdRoute
   '/_authenticated/cadastros_/usuarios_/$id': typeof AuthenticatedCadastrosUsuariosIdRoute
   '/_authenticated/ferramentas_/simples-nacional_/$id': typeof AuthenticatedFerramentasSimplesNacionalIdRoute
   '/_authenticated/financeiro_/cobrancas_/$id': typeof AuthenticatedFinanceiroCobrancasIdRoute
   '/_authenticated/financeiro_/cobrancas_/pdf': typeof AuthenticatedFinanceiroCobrancasPdfRoute
+  '/api/public/cron/diario': typeof ApiPublicCronDiarioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -305,6 +359,7 @@ export interface FileRouteTypes {
     | '/minhas'
     | '/rotinas'
     | '/tarefas'
+    | '/api/saude'
     | '/cadastros/importar'
     | '/equipe/$id'
     | '/ferramentas/simples-nacional'
@@ -315,11 +370,16 @@ export interface FileRouteTypes {
     | '/rotinas/$id'
     | '/tarefas/$id'
     | '/tarefas/nova'
+    | '/api/clientes/exportar'
+    | '/api/clientes/modelo'
+    | '/api/cron/diario'
+    | '/api/public/saude'
     | '/cadastros/clientes/$id'
     | '/cadastros/usuarios/$id'
     | '/ferramentas/simples-nacional/$id'
     | '/financeiro/cobrancas/$id'
     | '/financeiro/cobrancas/pdf'
+    | '/api/public/cron/diario'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -335,6 +395,7 @@ export interface FileRouteTypes {
     | '/minhas'
     | '/rotinas'
     | '/tarefas'
+    | '/api/saude'
     | '/cadastros/importar'
     | '/equipe/$id'
     | '/ferramentas/simples-nacional'
@@ -345,11 +406,16 @@ export interface FileRouteTypes {
     | '/rotinas/$id'
     | '/tarefas/$id'
     | '/tarefas/nova'
+    | '/api/clientes/exportar'
+    | '/api/clientes/modelo'
+    | '/api/cron/diario'
+    | '/api/public/saude'
     | '/cadastros/clientes/$id'
     | '/cadastros/usuarios/$id'
     | '/ferramentas/simples-nacional/$id'
     | '/financeiro/cobrancas/$id'
     | '/financeiro/cobrancas/pdf'
+    | '/api/public/cron/diario'
   id:
     | '__root__'
     | '/'
@@ -366,6 +432,7 @@ export interface FileRouteTypes {
     | '/_authenticated/minhas'
     | '/_authenticated/rotinas'
     | '/_authenticated/tarefas'
+    | '/api/saude'
     | '/_authenticated/cadastros_/importar'
     | '/_authenticated/equipe_/$id'
     | '/_authenticated/ferramentas_/simples-nacional'
@@ -376,11 +443,16 @@ export interface FileRouteTypes {
     | '/_authenticated/rotinas_/$id'
     | '/_authenticated/tarefas_/$id'
     | '/_authenticated/tarefas_/nova'
+    | '/api/clientes/exportar'
+    | '/api/clientes/modelo'
+    | '/api/cron/diario'
+    | '/api/public/saude'
     | '/_authenticated/cadastros_/clientes_/$id'
     | '/_authenticated/cadastros_/usuarios_/$id'
     | '/_authenticated/ferramentas_/simples-nacional_/$id'
     | '/_authenticated/financeiro_/cobrancas_/$id'
     | '/_authenticated/financeiro_/cobrancas_/pdf'
+    | '/api/public/cron/diario'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -388,6 +460,12 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiSaudeRoute: typeof ApiSaudeRoute
+  ApiClientesExportarRoute: typeof ApiClientesExportarRoute
+  ApiClientesModeloRoute: typeof ApiClientesModeloRoute
+  ApiCronDiarioRoute: typeof ApiCronDiarioRoute
+  ApiPublicSaudeRoute: typeof ApiPublicSaudeRoute
+  ApiPublicCronDiarioRoute: typeof ApiPublicCronDiarioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -490,6 +568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTarefasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/saude': {
+      id: '/api/saude'
+      path: '/api/saude'
+      fullPath: '/api/saude'
+      preLoaderRoute: typeof ApiSaudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/cadastros_/importar': {
       id: '/_authenticated/cadastros_/importar'
       path: '/cadastros/importar'
@@ -560,6 +645,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTarefasNovaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/clientes/exportar': {
+      id: '/api/clientes/exportar'
+      path: '/api/clientes/exportar'
+      fullPath: '/api/clientes/exportar'
+      preLoaderRoute: typeof ApiClientesExportarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/clientes/modelo': {
+      id: '/api/clientes/modelo'
+      path: '/api/clientes/modelo'
+      fullPath: '/api/clientes/modelo'
+      preLoaderRoute: typeof ApiClientesModeloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/diario': {
+      id: '/api/cron/diario'
+      path: '/api/cron/diario'
+      fullPath: '/api/cron/diario'
+      preLoaderRoute: typeof ApiCronDiarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/saude': {
+      id: '/api/public/saude'
+      path: '/api/public/saude'
+      fullPath: '/api/public/saude'
+      preLoaderRoute: typeof ApiPublicSaudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/cadastros_/clientes_/$id': {
       id: '/_authenticated/cadastros_/clientes_/$id'
       path: '/cadastros/clientes/$id'
@@ -594,6 +707,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/financeiro/cobrancas/pdf'
       preLoaderRoute: typeof AuthenticatedFinanceiroCobrancasPdfRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/api/public/cron/diario': {
+      id: '/api/public/cron/diario'
+      path: '/api/public/cron/diario'
+      fullPath: '/api/public/cron/diario'
+      preLoaderRoute: typeof ApiPublicCronDiarioRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -668,6 +788,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiSaudeRoute: ApiSaudeRoute,
+  ApiClientesExportarRoute: ApiClientesExportarRoute,
+  ApiClientesModeloRoute: ApiClientesModeloRoute,
+  ApiCronDiarioRoute: ApiCronDiarioRoute,
+  ApiPublicSaudeRoute: ApiPublicSaudeRoute,
+  ApiPublicCronDiarioRoute: ApiPublicCronDiarioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
