@@ -16,16 +16,16 @@
   {
     "capability": "records",
     "source": "No filtered exports; bundled SQL seed scripts",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "No CSV/JSON record export included. Await scope answer; request sanitized per-table CSV/JSON exports only if existing data should be copied."
+    "outcome": "exclude_by_user_choice",
+    "status": "accepted",
+    "next_action": "User confirmed laboratory-only use. Do not request or import production records; use separate test data."
   },
   {
     "capability": "auth identities",
     "source": "Username/password operators; no user export",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Cloud email sign-in, first-access email link, password setup, protected operator mapping and role checks implemented. Temporary verified test account exercised; existing identity import and real email/new-password flow await exports and user verification."
+    "status": "partially_verified",
+    "next_action": "User confirmed no production user import. Use separate laboratory accounts. Temporary test session verified; real first-access email and password setup still require user verification."
   },
   {
     "capability": "authorization",
@@ -53,7 +53,7 @@
     "source": "Health, spreadsheet exports, daily cron",
     "outcome": "preserve",
     "status": "partially_verified",
-    "next_action": "Original health and spreadsheet paths checked; private exports reject anonymous callers. Original daily path retains CRON_SECRET support; managed public counterpart rejects unsigned calls. External existing cron caller needs secure secret and URL update if used."
+    "next_action": "Original health and private export paths checked; unsigned daily requests rejected. Legacy external production callers are excluded from laboratory migration by user choice."
   },
   {
     "capability": "callbacks",
@@ -80,21 +80,21 @@
     "capability": "secrets",
     "source": "Source SESSION_SECRET and CRON_SECRET",
     "outcome": "replace",
-    "status": "pending",
-    "next_action": "SESSION_SECRET and bootstrap credentials replaced by Cloud authentication. CRON_SECRET only needed if retaining an existing external caller; secure setup awaits confirmation of that caller."
+    "status": "accepted",
+    "next_action": "Cloud authentication replaces source sessions. Do not import production secrets or connect production cron callers; the laboratory daily SQL job is independent."
   },
   {
     "capability": "cutover",
     "source": "Archive notes describe laboratory copy; production remains separate",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Production was not touched. Await laboratory-only versus existing-record migration answer; publication is not performed."
+    "status": "accepted",
+    "next_action": "User confirmed laboratory-only copy. Production stays untouched; no production data, users or external caller cutover."
   },
   {
     "capability": "verification",
     "source": "No checks performed",
     "outcome": "verify",
     "status": "partially_verified",
-    "next_action": "13 regression tests pass. Main sections, CRUD, checklists, role gates, XLSX import/export, PDF billing/reconciliation, payments, calculator autosave, public endpoints and sign-out exercised as a temporary test user. Real first-login email verification/password setup and imported-user ownership require user interaction/exports. Final desktop/mobile screenshots inspected, no client errors in final browser session; temporary verification records removed. The first fixture changed prior-year revenue and its saved value persisted (not current-year revenue)."
+    "next_action": "13 regression tests pass. Main sections, CRUD, checklists, role gates, XLSX import/export, PDF billing/reconciliation, payments, calculator autosave, public endpoints and sign-out exercised as a temporary test user. Real first-login email verification/password setup requires user interaction; production identity import is excluded by user choice. Final desktop/mobile screenshots inspected, no client errors in final browser session; temporary verification records removed. The first fixture changed prior-year revenue and its saved value persisted (not current-year revenue)."
   }
 ]
